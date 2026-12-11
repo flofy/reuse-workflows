@@ -61,6 +61,9 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: ${{ inputs.node-version }}
+          # Do not enable setup-node's implicit package-manager cache: it requires a lockfile
+          # even for callers that intentionally bootstrap one with --no-frozen-lockfile.
+          package-manager-cache: false
 
       - name: Install dependencies
         shell: bash
